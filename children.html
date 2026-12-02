@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KidsWorld | Happy, Healthy & Safe Children</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  :root{--yellow:#facc15;--orange:#f97316;--pink:#ec4899;--blue:#2563eb;--green:#16a34a;--purple:#7c3aed;--light:#fffbeb;--dark:#1e1b4b}
+  body{background:var(--light);color:#222;line-height:1.6}
+  header{background:linear-gradient(90deg,#f97316,#ec4899,#7c3aed,#2563eb);color:white;padding:16px 5%;position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center}
+  .logo{font-size:27px;font-weight:900}.logo span{color:var(--yellow)}
+  nav{display:flex;gap:16px;flex-wrap:wrap}
+  nav a{color:white;text-decoration:none;font-weight:700;font-size:15px}
+  nav a:hover{text-decoration:underline}
+  .hero{padding:60px 5%;text-align:center;background:white}
+  .hero h1{font-size:48px;color:var(--dark);line-height:1.1}.hero h1 span{color:var(--orange)}
+  .hero p{max-width:720px;margin:18px auto;font-size:18px;color:#555}
+  .btn{display:inline-block;padding:13px 26px;border-radius:50px;text-decoration:none;font-weight:800;margin:6px}
+  .btn-primary{background:var(--orange);color:white}
+  .btn-blue{background:var(--blue);color:white}
+  .btn-outline{border:2px solid var(--purple);color:var(--purple)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;padding:28px 5%}
+  .stat{background:white;padding:22px;border-radius:18px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+  .stat h2{font-size:32px;color:var(--pink)}
+  section{padding:50px 5%}
+  h2.title{font-size:32px;color:var(--dark);text-align:center;margin-bottom:8px}
+  p.sub{text-align:center;color:#666;max-width:700px;margin:0 auto 30px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .card{background:white;padding:24px;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.07);transition:.3s}
+  .card:hover{transform:translateY(-5px) rotate(-.5deg)}
+  .card .icon{font-size:40px;margin-bottom:10px}
+  .card h3{margin-bottom:8px;color:var(--dark)}
+  .tag{display:inline-block;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:800;margin-top:10px}
+  .pink{background:#fce7f3;color:#be185d}.blue{background:#dbeafe;color:#1d4ed8}.green{background:#dcfce7;color:#15803d}.orange{background:#ffedd5;color:#c2410c}.yellow{background:#fef9c3;color:#854d0e}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+  @media(max-width:768px){.two-col{grid-template-columns:1fr}.hero h1{font-size:34px}nav{display:none}}
+  .two-col img{width:100%;border-radius:20px;height:320px;object-fit:cover}
+  .list li{margin:10px 0;list-style:none;padding-left:28px;position:relative}
+  .list li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+  .tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+  .tabs button{padding:11px 20px;border-radius:50px;border:2px solid #ddd;background:white;font-weight:700;cursor:pointer}
+  .tabs button.active{background:var(--purple);color:white;border-color:var(--purple)}
+  .game-box{background:var(--dark);color:white;padding:30px;border-radius:20px;max-width:700px;margin:auto;text-align:center}
+  .game-box button{padding:14px 18px;margin:8px;border:none;border-radius:14px;cursor:pointer;font-size:18px;font-weight:700}
+  .game-box button:hover{transform:scale(1.05)}
+  .mood{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+  .mood button{font-size:34px;padding:12px 18px;border-radius:50%;border:2px solid #ddd;background:white;cursor:pointer}
+  .mood button.active{border-color:var(--purple);background:#ede9fe;transform:scale(1.1)}
+  input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:8px 0;font-size:15px}
+  .story{background:#fff7ed;border:2px dashed var(--orange);padding:22px;border-radius:18px}
+  footer{background:#111827;color:#d1d5db;padding:40px 5%;text-align:center}
+  footer a{color:white;text-decoration:none;margin:0 10px}
+  .alphabet{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .alphabet span{background:white;padding:10px 14px;border-radius:12px;font-weight:900;box-shadow:0 3px 8px rgba(0,0,0,.08);cursor:pointer}
+  .alphabet span:hover{background:var(--yellow)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Kids<span>World</span> 🌈</div>
+  <nav>
+    <a href="#home">Home</a><a href="#stages">Growth</a><a href="#health">Health</a>
+    <a href="#learning">Learning</a><a href="#safety">Safety</a><a href="#games">Games</a><a href="#parents">Parents</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <p style="color:var(--pink);font-weight:800;letter-spacing:1px">FOR KIDS • PARENTS • TEACHERS • EVERYONE WHO LOVES CHILDREN</p>
+  <h1>Every Child Deserves<br><span>Love, Learning & Laughter</span></h1>
+  <p>Children are curious, creative, and full of wonder. This website helps children grow healthy, stay safe, learn happily, and feel loved — from baby to 12 years old.</p>
+  <a href="#stages" class="btn btn-primary">Explore Growth →</a>
+  <a href="#games" class="btn btn-blue">Play & Learn 🎮</a>
+  <a href="#safety" class="btn btn-outline">Stay Safe</a>
+  <div style="margin-top:25px"><span style="background:#fef9c3;padding:10px 16px;border-radius:50px;font-weight:700">🧠 Smart</span> <span style="background:#fce7f3;padding:10px 16px;border-radius:50px;font-weight:700">❤️ Kind</span> <span style="background:#dcfce7;padding:10px 16px;border-radius:50px;font-weight:700">💪 Strong</span> <span style="background:#dbeafe;padding:10px 16px;border-radius:50px;font-weight:700">🎨 Creative</span></div>
+</div>
+
+<div class="stats">
+  <div class="stat"><h2>0-12</h2><p>Years of Childhood<br><small>Baby to Pre-Teen</small></p></div>
+  <div class="stat"><h2>2.2 Billion</h2><p>Children in the World</p></div>
+  <div class="stat"><h2>90%</h2><p>Brain Grows Before Age 5</p></div>
+  <div class="stat"><h2>100%</h2><p>Deserve Love & Protection</p></div>
+</div>
+
+<section id="stages">
+  <h2 class="title">How Children Grow 🌱</h2>
+  <p class="sub">Every child grows at their own pace. Don't compare. Celebrate every small step!</p>
+  <div class="tabs">
+    <button class="active" onclick="showStage('baby',this)">👶 Baby 0-2</button>
+    <button onclick="showStage('toddler',this)">🧒 Toddler 3-5</button>
+    <button onclick="showStage('kid',this)">🧑‍🎓 Child 6-9</button>
+    <button onclick="showStage('preteen',this)">🌟 Pre-Teen 10-12</button>
+  </div>
+  <div id="stageBox" class="card" style="max-width:800px;margin:auto;text-align:center;font-size:17px"></div>
+
+  <div class="grid" style="margin-top:30px">
+    <div class="card"><div class="icon">🧠</div><h3>Brain Development</h3><p>Talk, sing, read, and play with children every day. Their brains grow fastest when they feel loved and safe.</p><span class="tag pink">Read Daily</span></div>
+    <div class="card"><div class="icon">🦷</div><h3>Body Development</h3><p>Children grow taller, stronger, teeth come, they learn to walk, run, jump, write, and dress themselves.</p><span class="tag blue">Milestones</span></div>
+    <div class="card"><div class="icon">💬</div><h3>Language</h3><p>From first words to full stories. Ask questions, listen, and let children express feelings.</p><span class="tag green">Talk & Listen</span></div>
+    <div class="card"><div class="icon">🤝</div><h3>Social & Emotional</h3><p>Children learn sharing, kindness, friendship, and managing big feelings like anger and sadness.</p><span class="tag orange">Kindness</span></div>
+  </div>
+</section>
+
+<section id="health" style="background:white">
+  <div class="two-col">
+    <div>
+      <h2 class="title" style="text-align:left">Healthy Children, Happy Children 🥗</h2>
+      <p>Good food, sleep, water, and play help children grow strong and smart.</p>
+      <ul class="list">
+        <li><b>Eat:</b> Fruits, vegetables, eggs, beans, fish, milk, ugali, rice, whole grains</li>
+        <li><b>Drink:</b> Plenty of clean water — not too much soda or sugary juice</li>
+        <li><b>Sleep:</b> 10-12 hours for young children, 9-11 hours for older children</li>
+        <li><b>Play:</b> At least 60 minutes of active play every day</li>
+        <li><b>Hygiene:</b> Wash hands, brush teeth twice a day, bathe, cut nails</li>
+        <li><b>Doctor:</b> Vaccinations, check-ups, and deworming on time</li>
+      </ul>
+    </div>
+    <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800&q=80" alt="Happy children playing">
+  </div>
+  <h2 class="title" style="margin-top:50px">What Should Children Eat?</h2>
+  <div class="grid">
+    <div class="card"><h3>🍌 Super Foods</h3><p>Banana, avocado, eggs, milk, beans, fish, sweet potatoes, greens like sukuma wiki.</p></div>
+    <div class="card"><h3>🚫 Limit These</h3><p>Too much candy, chips, soda, and processed food. They cause tooth decay and low energy.</p></div>
+    <div class="card"><h3>💧 Water First</h3><p>Water is best! Carry a water bottle to school.</p></div>
+    <div class="card"><h3>🍽️ Family Meals</h3><p>Eating together builds love, manners, and good habits.</p></div>
+  </div>
+</section>
+
+<section id="learning">
+  <h2 class="title">Learning is Fun! 🎓</h2>
+  <p class="sub">Children learn best through play, stories, songs, and questions.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">📚</div><h3>Reading & Stories</h3><p>Read 15 minutes daily. Let children pick books they love. Ask: "What happens next?"</p></div>
+    <div class="card"><div class="icon">🔢</div><h3>Maths & Numbers</h3><p>Count stones, fruits, steps. Play market, cooking, and building games.</p></div>
+    <div class="card"><div class="icon">🎨</div><h3>Art & Creativity</h3><p>Drawing, painting, singing, dancing, storytelling. There is no wrong art!</p></div>
+    <div class="card"><div class="icon">🌍</div><h3>Explore the World</h3><p>Nature walks, animals, plants, weather, community helpers. Curiosity is learning.</p></div>
+  </div>
+
+  <div style="background:white;padding:25px;border-radius:18px;margin-top:25px;text-align:center">
+    <h3>Click a Letter to Learn! 🔤</h3>
+    <div class="alphabet" id="alpha"></div>
+    <p id="alphaResult" style="font-size:22px;font-weight:800;color:var(--purple);margin-top:15px">Click any letter above!</p>
+  </div>
+
+  <div class="story" style="margin-top:25px">
+    <h3>📖 Short Story: Kito the Brave Lion Cub</h3>
+    <p id="storyText">Once upon a time, there was a little lion cub named Kito. Kito was scared of the dark. One night, his mother said, "Being brave doesn't mean you're not scared. It means you try anyway." Kito took a deep breath, held his mother's paw, and walked outside. He saw beautiful stars! From that night, Kito knew — <b>he was brave and loved.</b></p>
+    <button onclick="changeStory()" style="margin-top:12px;padding:11px 20px;border:none;border-radius:50px;background:var(--orange);color:white;font-weight:800;cursor:pointer">Read Another Story →</button>
+  </div>
+</section>
+
+<section id="safety" style="background:white">
+  <h2 class="title">Safety First! 🛡️</h2>
+  <p class="sub">Every child has the RIGHT to be safe, loved, and protected.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">🏠</div><h3>At Home</h3><p>Don't play with fire, knives, or medicine. Tell an adult if you feel hurt or unsafe.</p></div>
+    <div class="card"><div class="icon">🚸</div><h3>On the Road</h3><p>Look left, right, left. Hold an adult's hand. Use zebra crossing. Don't play near roads.</p></div>
+    <div class="card"><div class="icon">📱</div><h3>Online Safety</h3><p>Never share your name, school, photo, or password online. Tell a parent if someone is mean.</p></div>
+    <div class="card"><div class="icon">🤚</div><h3>My Body, My Rules</h3><p>Your body belongs to YOU. Say NO to unwanted touches. Tell a trusted adult immediately.</p></div>
+  </div>
+  <div style="background:#fef3c7;padding:22px;border-radius:16px;margin-top:20px">
+    <h3>🆘 Children's Rights</h3>
+    <p>• Right to food, shelter, and health • Right to education • Right to play • Right to be loved • Right to be heard • Right to be protected from harm. <b>If a child is in danger, tell a teacher, parent, chief, police, or doctor.</b></p>
+  </div>
+
+  <div style="background:white;padding:25px;border-radius:18px;margin-top:25px;text-align:center;border:2px solid #eee">
+    <h3>How Are You Feeling Today?</h3>
+    <div class="mood" id="moodBtns">
+      <button onclick="setMood('😀 Happy')">😀</button>
+      <button onclick="setMood('😐 Okay')">😐</button>
+      <button onclick="setMood('😢 Sad')">😢</button>
+      <button onclick="setMood('😡 Angry')">😡</button>
+      <button onclick="setMood('😰 Scared')">😰</button>
+      <button onclick="setMood('😴 Tired')">😴</button>
+    </div>
+    <p id="moodResult" style="font-weight:700;color:var(--purple)">Click an emoji to check in!</p>
+    <p id="moodTip" style="color:#555"></p>
+  </div>
+</section>
+
+<section id="games">
+  <h2 class="title">Play & Learn Games 🎮</h2>
+  <div class="game-box">
+    <h3 id="qText">Loading...</h3>
+    <div id="options"></div>
+    <p id="quizFeedback" style="font-weight:700;min-height:24px"></p>
+    <p id="quizScore">Score: 0 / 5 ⭐</p>
+    <button onclick="nextQuestion()" style="background:var(--yellow)">Next Question →</button>
+  </div>
+  <div class="grid" style="margin-top:25px">
+    <div class="card" style="text-align:center"><h3>🔢 Counting Game</h3><p id="countText">How many stars? ⭐⭐⭐</p><button onclick="countGame()" style="padding:11px 20px;border:none;border-radius:50px;background:var(--green);color:white;font-weight:800;cursor:pointer">New Question</button></div>
+    <div class="card" style="text-align:center"><h3>🎨 Color Game</h3><p id="colorText">What color is the sun? ☀️</p><button onclick="colorGame()" style="padding:11px 20px;border:none;border-radius:50px;background:var(--pink);color:white;font-weight:800;cursor:pointer">New Question</button></div>
+    <div class="card" style="text-align:center"><h3>🐾 Animal Game</h3><p id="animalText">Which animal says Moo? 🐄</p><button onclick="animalGame()" style="padding:11px 20px;border:none;border-radius:50px;background:var(--blue);color:white;font-weight:800;cursor:pointer">New Question</button></div>
+  </div>
+</section>
+
+<section id="parents" style="background:white">
+  <h2 class="title">For Parents & Teachers 👨‍👩‍👧</h2>
+  <div class="grid">
+    <div class="card"><h3>👂 Listen</h3><p>Children talk more when they feel heard, not judged. Put your phone down and listen.</p></div>
+    <div class="card"><h3>❤️ Discipline with Love</h3><p>Explain, don't just punish. Teach right from wrong with patience. No hitting — it hurts trust.</p></div>
+    <div class="card"><h3>📖 Read Together</h3><p>15 minutes a day builds vocabulary, love, and confidence for life.</p></div>
+    <div class="card"><h3>🎉 Praise Effort</h3><p>Say "You worked hard!" not just "You're smart." It builds growth mindset.</p></div>
+  </div>
+  <div style="max-width:600px;margin:30px auto;background:#fffbeb;padding:25px;border-radius:18px;border:1px solid #fde68a">
+    <h3 style="text-align:center">Ask a Question / Get Tips</h3>
+    <input type="text" id="name" placeholder="Your Name (Parent / Teacher)">
+    <select id="topic"><option>Health & Nutrition</option><option>Learning & School</option><option>Behaviour</option><option>Safety</option><option>Other</option></select>
+    <textarea id="msg" rows="3" placeholder="Write your question about your child..."></textarea>
+    <button onclick="sendMsg()" class="btn btn-primary" style="width:100%;border:none;cursor:pointer">Send Message</button>
+    <p id="sentMsg" style="text-align:center;color:var(--green);font-weight:700;margin-top:10px"></p>
+  </div>
+</section>
+
+<footer>
+  <h3>KidsWorld 🌈</h3>
+  <p>Every child is special. Every child matters.</p>
+  <p style="margin:15px 0"><a href="#home">Home</a> | <a href="#health">Health</a> | <a href="#learning">Learning</a> | <a href="#safety">Safety</a></p>
+  <p style="font-size:13px;opacity:.7">If a child is hurt or unsafe, tell a trusted adult, teacher, doctor, or local authority immediately.</p>
+  <p style="margin-top:15px">© 2026 KidsWorld. Made with ❤️ for children everywhere.</p>
+</footer>
+
+<script>
+// Stages
+const stages = {
+  baby:"👶 <b>Baby (0-2 years):</b><br>Learns to smile, sit, crawl, walk, and say first words. Needs lots of love, milk, sleep, and cuddles.",
+  toddler:"🧒 <b>Toddler (3-5 years):</b><br>Learns to talk, run, jump, share, play with friends, sing songs, and ask 'Why?' 100 times a day!",
+  kid:"🧑‍🎓 <b>Child (6-9 years):</b><br>Goes to school, learns reading, maths, and writing. Makes best friends. Loves games, stories, and exploring.",
+  preteen:"🌟 <b>Pre-Teen (10-12 years):</b><br>Becomes more independent, thinks deeply, loves hobbies, sports, and wants to help others."
+};
+function showStage(key, btn){
+  document.getElementById('stageBox').innerHTML = stages[key];
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+showStage('baby', document.querySelector('.tabs button'));
+
+// Alphabet
+const words = {A:"A - Apple 🍎",B:"B - Ball ⚽",C:"C - Cat 🐱",D:"D - Dog 🐶",E:"E - Elephant 🐘",F:"F - Fish 🐟",G:"G - Grapes 🍇",H:"H - House 🏠",I:"I - Ice Cream 🍦",J:"J - Juice 🧃",K:"K - Kite 🪁",L:"L - Lion 🦁",M:"M - Mango 🥭",N:"N - Nose 👃",O:"O - Orange 🍊",P:"P - Penguin 🐧",Q:"Q - Queen 👑",R:"R - Rainbow 🌈",S:"S - Sun ☀️",T:"T - Tiger 🐯",U:"U - Umbrella ☂️",V:"V - Violin 🎻",W:"W - Whale 🐋",X:"X - Xylophone 🎵",Y:"Y - Yo-yo 🪀",Z:"Z - Zebra 🦓"};
+let alphaHTML="";
+for(let L in words){ alphaHTML+=`<span onclick="document.getElementById('alphaResult').innerText='${words[L]}'">${L}</span>`; }
+document.getElementById('alpha').innerHTML=alphaHTML;
+
+// Stories
+const stories=[
+  "Once upon a time, there was a little lion cub named Kito. Kito was scared of the dark. His mother said, 'Being brave doesn't mean you're not scared. It means you try anyway.' Kito saw beautiful stars! From that night, Kito knew — <b>he was brave and loved.</b>",
+  "Maya loved to share. One day she shared her lunch with a new friend who had none. That friend smiled and became her best friend forever. <b>Sharing makes the world kinder.</b>",
+  "Tito wanted to build the tallest tower. It fell down 3 times! But Tito didn't give up. On the 4th try, it stood tall! <b>Never give up!</b>"
+];
+let si=0;
+function changeStory(){ si=(si+1)%stories.length; document.getElementById('storyText').innerHTML=stories[si]; }
+
+// Mood
+function setMood(mood){
+  document.getElementById('moodResult').innerText="You are feeling: "+mood;
+  const tips={"😀 Happy":"Wonderful! Share your happiness with someone.","😐 Okay":"That's okay. A hug, a story, or play can help.","😢 Sad":"It's okay to feel sad. Talk to a grown-up you trust.","😡 Angry":"Take 5 deep breaths. Count to 10. Tell someone how you feel.","😰 Scared":"You are safe. Hold a trusted adult's hand and tell them.","😴 Tired":"Your body needs rest. Time for sleep and water."};
+  document.getElementById('moodTip').innerText=tips[mood]||"";
+  document.querySelectorAll('.mood button').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// Quiz
+const quiz=[
+  {q:"What should you drink every day?", a:["Soda","Water 💧","Only Juice"], correct:1},
+  {q:"What do you do before crossing the road?", a:["Run fast","Look left, right, left 👀","Close eyes"], correct:1},
+  {q:"Which is a healthy food?", a:["Candy","Banana 🍌","Chips"], correct:1},
+  {q:"What should you do if a stranger asks for your photo?", a:["Send it","Tell a trusted adult 🚨","Keep secret"], correct:1},
+  {q:"How many hours should young children sleep?", a:["2 hours","10-12 hours 😴","20 hours"], correct:1},
+];
+let qi=0, score=0;
+function loadQ(){
+  document.getElementById('qText').innerText=(qi+1)+". "+quiz[qi].q;
+  document.getElementById('quizFeedback').innerText="";
+  let html="";
+  quiz[qi].a.forEach((opt,i)=>{ html+=`<button onclick="checkAns(${i},this)">${opt}</button>`; });
+  document.getElementById('options').innerHTML=html;
+}
+function checkAns(i,btn){
+  if(i===quiz[qi].correct){ score++; document.getElementById('quizFeedback').innerText="✅ Correct! You're a superstar! ⭐"; document.getElementById('quizFeedback').style.color="#4ade80"; }
+  else { document.getElementById('quizFeedback').innerText="❌ Oops! Try the next one!"; document.getElementById('quizFeedback').style.color="#fda4af"; }
+  document.getElementById('quizScore').innerText="Score: "+score+" / 5 ⭐";
+  document.querySelectorAll('#options button').forEach(b=>b.disabled=true);
+}
+function nextQuestion(){ qi++; if(qi>=quiz.length){ document.getElementById('qText').innerText="🎉 Finished! Your Score: "+score+"/5. You are amazing!"; document.getElementById('options').innerHTML="<p>Keep learning, keep playing, keep smiling!</p>"; return; } loadQ(); }
+loadQ();
+
+// Mini Games
+function countGame(){ const n=Math.floor(Math.random()*8)+2; document.getElementById('countText').innerText="How many stars? "+"⭐".repeat(n)+"  (Answer: "+n+")"; }
+function colorGame(){ const colors=[["Sun","Yellow ☀️"],["Grass","Green 🌿"],["Sky","Blue 💙"],["Apple","Red 🍎"],["Banana","Yellow 🍌"]]; const c=colors[Math.floor(Math.random()*colors.length)]; document.getElementById('colorText').innerText="What color is the "+c[0]+"? Answer: "+c[1]; }
+function animalGame(){ const animals=[["Cow","Moo 🐄"],["Cat","Meow 🐱"],["Dog","Woof 🐶"],["Lion","Roar 🦁"],["Duck","Quack 🦆"]]; const a=animals[Math.floor(Math.random()*animals.length)]; document.getElementById('animalText').innerText="Which animal says "+a[1]+"? Answer: "+a[0]; }
+
+function sendMsg(){
+  let n=document.getElementById('name').value || "Friend";
+  document.getElementById('sentMsg').innerText="Thank you, "+n+"! Your message was received. We will share helpful tips soon. 💛";
+  document.getElementById('name').value=""; document.getElementById('msg').value="";
+}
+</script>
+</body>
+</html>
